@@ -42,7 +42,7 @@ class FullOnTest < Minitest::Test
     %w[
       config/routes.rb db/schema.rb spec/support/setup.rb test/support/setup.rb
       app/views/page.erb app/assets/site.css app/javascript/main.js .github/ISSUE_TEMPLATE/bug.md
-      Gemfile Gemfile.lock .rspec .sukashi.yml spec_helper.rb rails_helper.rb test_helper.rb sample.gemspec
+      config.ru packages/sample/config.ru Gemfile Gemfile.lock .rspec .sukashi.yml spec_helper.rb rails_helper.rb test_helper.rb sample.gemspec
       packages/sample/Gemfile packages/sample/Gemfile.lock packages/sample/sample.gemspec
       packages/sample/.rspec packages/sample/spec_helper.rb
     ].each { |path| assert_full(configuration, path) }

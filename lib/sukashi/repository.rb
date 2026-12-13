@@ -28,7 +28,7 @@ module Sukashi
 
     def clean?(head)
       revision("HEAD") == head && git("diff", "--name-only", head, "--").empty? &&
-        git("ls-files", "--others", "--exclude-standard", "-z").split("\0").none? { |p| p.end_with?(".rb") }
+        git("ls-files", "--others", "--exclude-standard", "-z").split("\0").none? { |p| p.end_with?(".rb", ".ru") }
     end
 
     def changes(base, head)

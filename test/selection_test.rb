@@ -76,6 +76,15 @@ class SelectionTest < Minitest::Test
     assert_equal 4, job.fetch("full_count")
   end
 
+  def test_untracked_rack_file_prevents_skipping_tests
+    write("extra.ru", "run ExampleApp\n")
+    plan = cli("plan", "--base", @base)
+    plan.fetch("jobs").each_value do |job|
+      assert_equal "full", job.fetch("mode")
+      assert_equal "working_tree_changed", job.dig("reason_detail", "code")
+    end
+  end
+
   def test_unmodified_app_passes_all_eight_tests
     report = cli("check", "--base", @base)
     assert_equal %w[minitest rspec], report.fetch("jobs").keys.sort
