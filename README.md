@@ -71,7 +71,7 @@ ignore:
   - "docs/**/*.md"
 ```
 
-既定値は `config/**/*`、`db/**/*`、`spec/support/**/*`、`test/support/**/*`、`app/views/**/*`、`app/assets/**/*`、`app/javascript/**/*`、`.github/**/*` と、全階層の `Gemfile`、`Gemfile.lock`、`.rspec`、`.sukashi.yml`、`spec_helper.rb`、`rails_helper.rb`、`test_helper.rb`、`*.gemspec` です。monorepo 内の `packages/sample/Gemfile` や gemspec も全件実行になります。ディレクトリ規則はルート基準なので、入れ子のアプリ設定には `packages/*/config/**/*` などを追加します。
+既定値は `config/**/*`、`db/**/*`、`spec/support/**/*`、`test/support/**/*`、`app/views/**/*`、`app/assets/**/*`、`app/javascript/**/*`、`.github/**/*` と、全階層の `*.ru`、`Gemfile`、`Gemfile.lock`、`.rspec`、`.sukashi.yml`、`spec_helper.rb`、`rails_helper.rb`、`test_helper.rb`、`*.gemspec` です。monorepo 内の `packages/sample/Gemfile` や gemspec も全件実行になります。ディレクトリ規則はルート基準なので、入れ子のアプリ設定には `packages/*/config/**/*` などを追加します。
 
 glob は Ruby の `File.fnmatch?`（`FNM_PATHNAME | FNM_DOTMATCH`）で評価します。`*` はパス区切りを越えず、`**/` は任意の深さに一致し、ドットで始まる名前も対象です。先頭の `./` や `/` を付けずに指定してください。
 

@@ -8,7 +8,7 @@ module Sukashi
     DEFAULT_FULL_ON = %w[
       config/**/* db/**/* spec/support/**/* test/support/**/* app/views/**/*
       app/assets/**/* app/javascript/**/* .github/**/*
-      **/Gemfile **/Gemfile.lock **/.rspec **/.sukashi.yml
+      **/*.ru **/Gemfile **/Gemfile.lock **/.rspec **/.sukashi.yml
       **/spec_helper.rb **/rails_helper.rb **/test_helper.rb **/*.gemspec
     ].freeze
 
